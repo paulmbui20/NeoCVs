@@ -3,132 +3,388 @@
 @source "../public/assets/app.js";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 @layer base {
   body {
-    @apply min-h-screen bg-zinc-950 text-zinc-100;
-    background-image: radial-gradient(
-      ellipse at 50% -20%,
-      #123234 0,
-      transparent 55%
-    );
+    @apply min-h-screen bg-stone-50 text-slate-900;
     font-family:
-      "Bahnschrift", "DIN Alternate", "Roboto Condensed", system-ui, sans-serif;
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
   }
   :focus-visible {
-    outline: 2px solid #5eead4;
+    outline: 3px solid #087e75;
     outline-offset: 3px;
+  }
+  button,
+  input,
+  textarea {
+    font: inherit;
   }
 }
 @layer components {
   .bar {
-    @apply sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-zinc-950/90 px-4 py-3 backdrop-blur sm:px-8;
+    @apply sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:px-8;
   }
   .h1 {
-    @apply mb-2 text-4xl font-bold tracking-tight;
+    @apply mb-2 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl;
   }
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 font-semibold transition hover:border-white/30 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-4 font-semibold text-slate-800 transition-colors hover:border-slate-500 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50;
   }
-  .btn-main {
-    @apply border-teal-200 bg-teal-200 text-zinc-950 hover:border-teal-100 hover:bg-teal-100;
+  .btn-primary {
+    @apply border-teal-800 bg-teal-800 text-white hover:border-teal-900 hover:bg-teal-900;
+  }
+  .btn-small {
+    @apply min-h-10 rounded px-3 text-sm;
   }
   .field {
-    @apply mt-2 block w-full rounded-xl border border-white/10 bg-zinc-950/70 px-3.5 py-3 text-zinc-100 placeholder:text-zinc-600 focus:border-teal-300 focus:outline-none;
+    @apply mt-2 block min-h-11 w-full rounded border border-slate-300 bg-white px-3 py-2 text-base text-slate-950 placeholder:text-slate-400 focus:border-teal-800 focus:outline-none;
   }
-  .wizard {
-    @apply grid items-start gap-5 lg:grid-cols-[250px_minmax(0,1fr)];
+  .btn-remove,
+  .cv-swal-danger {
+    @apply border-red-300 text-red-800 hover:border-red-500 hover:bg-red-50;
+  }
+  .editor-heading {
+    @apply mb-7 flex flex-wrap items-end justify-between gap-5;
+  }
+  .eyebrow {
+    @apply mb-2 text-xs font-bold uppercase tracking-[.16em] text-teal-800;
+  }
+  .intro {
+    @apply max-w-xl text-base leading-7 text-slate-600;
+  }
+  .heading-actions {
+    @apply flex flex-wrap items-end gap-3;
+  }
+  .completion-card {
+    @apply min-w-48 border-l-2 border-teal-700 pl-3;
+  }
+  .completion-label {
+    @apply mb-2 flex items-center justify-between gap-4 text-sm text-slate-600;
+  }
+  .completion-label strong {
+    @apply text-base font-semibold text-slate-950;
+  }
+  .completion-track {
+    @apply h-1.5 overflow-hidden rounded-full bg-slate-200;
+  }
+  #completion-fill {
+    @apply block h-full rounded-full bg-teal-700 transition-[width] duration-300;
+  }
+  .save-status {
+    @apply mb-4 min-h-6 text-sm text-slate-500;
+  }
+  .save-status.is-success {
+    @apply text-emerald-800;
+  }
+  .save-status.is-error {
+    @apply text-red-800;
+  }
+  .editor-layout {
+    @apply grid items-start gap-6;
+  }
+  .editor-main {
+    @apply grid min-w-0 gap-4;
   }
   .section-tabs {
-    @apply flex gap-2 overflow-x-auto rounded-2xl border border-white/10 bg-zinc-900/70 p-2 lg:sticky lg:top-24 lg:flex-col;
+    @apply flex gap-2 overflow-x-auto border-b border-slate-200 pb-2;
     scrollbar-width: thin;
   }
   .section-tab {
-    @apply relative flex min-w-40 flex-1 items-center gap-3 overflow-hidden rounded-xl px-3 py-3 text-left text-sm text-zinc-400 transition hover:bg-white/5 hover:text-zinc-100 lg:min-w-0;
+    @apply relative flex min-h-12 min-w-36 shrink-0 items-center rounded-md px-3 py-2 text-left text-sm text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950;
   }
   .section-tab.is-active {
-    @apply bg-white/10 text-white;
-  }
-  .section-tab.tab-complete .tab-percent {
-    @apply text-emerald-300;
-  }
-  .section-tab.tab-incomplete .tab-percent {
-    @apply text-teal-200;
-  }
-  .tab-indicator {
-    @apply absolute bottom-0 left-0 h-0.5 bg-teal-300 transition-all;
-    width: var(--section-progress);
+    @apply bg-teal-50 font-semibold text-teal-950;
   }
   .tab-copy {
-    @apply flex min-w-0 flex-1 flex-col gap-1;
+    @apply flex min-w-0 flex-1 flex-col gap-0.5;
   }
   .tab-copy strong {
     @apply truncate font-semibold;
   }
   .tab-percent {
-    @apply text-xs text-zinc-500;
+    @apply text-xs font-normal text-slate-500;
   }
-  .tab-arrow {
-    @apply hidden text-lg text-zinc-500 lg:block;
+  .section-tab.tab-complete .tab-percent {
+    @apply text-emerald-800;
   }
-  .wizard-panel {
-    @apply min-w-0 rounded-2xl border border-white/10 bg-zinc-900/70 p-4 shadow-2xl shadow-black/20 sm:p-7;
+  .section-tab.tab-incomplete .tab-percent {
+    @apply text-teal-800;
   }
-  .section-legend {
-    @apply mb-2 text-2xl font-bold tracking-tight;
+  .tab-indicator {
+    @apply absolute bottom-0 left-2 right-2 h-0.5 rounded-full;
+    background-image: linear-gradient(
+      to right,
+      var(--color-teal-700) var(--section-progress),
+      var(--color-slate-200) 0
+    );
   }
-  .section-hint {
-    @apply mb-6 text-sm leading-6 text-zinc-400;
+  .section-panels {
+    @apply min-w-0;
   }
-  .entry-card {
-    @apply rounded-2xl border border-white/10 bg-black/15 p-4 sm:p-5;
+  .section-panel {
+    @apply min-w-0 border border-slate-200 bg-white p-4 shadow-sm sm:p-6;
   }
-  .field-wrap label {
-    @apply block text-sm font-medium text-zinc-300;
+  .section-panel-heading {
+    @apply mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-slate-100 pb-5;
   }
-  .check-label {
-    @apply flex cursor-pointer items-center gap-3 text-sm font-medium text-zinc-200;
+  .section-panel-heading h2 {
+    @apply mb-1 text-2xl font-semibold tracking-tight text-slate-950;
   }
-  .check-field {
-    @apply size-5 cursor-pointer accent-teal-300;
+  .section-panel-heading p {
+    @apply max-w-xl text-sm leading-6 text-slate-600;
   }
-  .btn-remove {
-    @apply min-h-9 rounded-lg border-red-300/20 px-3 text-sm text-red-200 hover:border-red-300/40 hover:bg-red-400/10;
+  .section-action {
+    @apply shrink-0;
   }
-  .btn-add {
-    @apply rounded-lg border-dashed border-white/20 text-zinc-300;
+  .table-wrap {
+    @apply w-full overflow-x-auto;
   }
-  .completion-card {
-    @apply min-w-56 rounded-2xl border border-white/10 bg-zinc-900/70 p-4 text-sm shadow-lg shadow-black/10;
+  .entry-table {
+    @apply w-full min-w-[34rem] border-collapse text-left text-sm;
   }
-  .completion-track {
-    @apply h-2 overflow-hidden rounded-full bg-white/10;
+  .entry-table thead {
+    @apply border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500;
   }
-  #completion-fill {
-    @apply block h-full rounded-full bg-gradient-to-r from-teal-400 to-emerald-300 transition-all duration-500;
+  .entry-table th,
+  .entry-table td {
+    @apply px-3 py-4 align-top;
+  }
+  .entry-table thead th {
+    @apply py-3 font-semibold;
+  }
+  .entry-table tbody tr {
+    @apply border-b border-slate-100 last:border-b-0;
+  }
+  .entry-title {
+    @apply w-1/4 min-w-36 font-semibold leading-6 text-slate-950;
+  }
+  .entry-details {
+    @apply grid grid-cols-[minmax(7rem,auto)_minmax(0,1fr)] gap-x-3 gap-y-1.5 leading-6;
+  }
+  .entry-details dt {
+    @apply font-medium text-slate-500;
+  }
+  .entry-details dd {
+    @apply min-w-0 whitespace-pre-line break-words text-slate-800;
+  }
+  .row-actions {
+    @apply w-36;
+  }
+  .row-actions .btn + .btn {
+    @apply mt-2;
+  }
+  .empty-state {
+    @apply border border-dashed border-slate-300 bg-stone-50 px-5 py-8 text-center;
+  }
+  .empty-state strong {
+    @apply block text-base font-semibold text-slate-800;
+  }
+  .empty-state p {
+    @apply mt-1 text-sm text-slate-500;
+  }
+  .preview-pane {
+    @apply hidden min-w-0;
+  }
+  .preview-heading {
+    @apply mb-3 flex items-end justify-between border-b border-slate-200 pb-3;
+  }
+  .preview-heading .eyebrow {
+    @apply mb-1;
+  }
+  .preview-heading h2 {
+    @apply text-lg font-semibold text-slate-950;
+  }
+  .preview-state {
+    @apply text-xs text-emerald-800;
+  }
+  .live-preview {
+    @apply border border-slate-200 bg-white shadow-sm;
+  }
+  .live-cv-sheet {
+    @apply min-h-[32rem] p-5 text-slate-800;
+    font-family: Arial, sans-serif;
+  }
+  .live-cv-sheet > h2 {
+    @apply border-b-2 border-teal-800 pb-2 text-2xl font-bold text-slate-950;
+  }
+  .preview-job-title {
+    @apply mt-2 font-semibold text-teal-900;
+  }
+  .preview-contact {
+    @apply mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600;
+  }
+  .preview-contact li {
+    @apply break-all;
+  }
+  .preview-contact a {
+    @apply text-teal-900 underline underline-offset-2;
+  }
+  .live-cv-sheet > h3 {
+    @apply mt-5 border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wide text-slate-900;
+  }
+  .preview-entry {
+    @apply mt-3;
+  }
+  .preview-entry h4 {
+    @apply text-sm font-semibold text-slate-900;
+  }
+  .preview-details {
+    @apply mt-1 grid grid-cols-[minmax(5rem,auto)_minmax(0,1fr)] gap-x-2 gap-y-1 text-xs leading-5;
+  }
+  .preview-details dt {
+    @apply font-medium text-slate-500;
+  }
+  .preview-details dd {
+    @apply min-w-0 whitespace-pre-line break-words text-slate-700;
+  }
+  .preview-download {
+    @apply mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal-900 underline underline-offset-4;
+  }
+  .cv-modal-form {
+    @apply grid gap-4 text-left sm:grid-cols-2;
+  }
+  .modal-field {
+    @apply min-w-0;
+  }
+  .modal-field:has(textarea),
+  .modal-field:has([data-field="Achievements"]),
+  .modal-checkbox {
+    @apply sm:col-span-2;
+  }
+  .modal-field > label {
+    @apply mb-1 block text-sm font-semibold text-slate-800;
+  }
+  .modal-field input:not([type="checkbox"]),
+  .modal-field textarea {
+    @apply block min-h-11 w-full rounded border border-slate-300 bg-white px-3 py-2 text-base text-slate-950 placeholder:text-slate-400 focus:border-teal-800 focus:outline-none;
+  }
+  .modal-field textarea {
+    @apply min-h-28 resize-y;
+  }
+  .checkbox-label {
+    @apply flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold text-slate-800;
+  }
+  .checkbox-label input {
+    @apply size-5 accent-teal-800;
+  }
+  .field-help {
+    @apply mt-1 block text-xs leading-5 text-slate-600;
+  }
+  .cv-swal-popup {
+    @apply rounded-lg border border-slate-200 bg-white text-slate-900;
+  }
+  .cv-swal-actions {
+    @apply gap-2;
+  }
+  .cv-swal-confirm,
+  .cv-swal-cancel,
+  .cv-swal-danger {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded border px-4 font-semibold;
+  }
+  .cv-swal-confirm {
+    @apply border-teal-800 bg-teal-800 text-white hover:bg-teal-900;
+  }
+  .cv-swal-cancel {
+    @apply border-slate-300 bg-white text-slate-800 hover:bg-slate-100;
   }
   .sheet {
-    @apply rounded-xl bg-white p-6 text-black sm:p-10 print:rounded-none print:p-0;
+    @apply border border-slate-200 bg-white p-6 text-slate-950 sm:p-10 print:border-0 print:p-0;
     font-family: Arial, sans-serif;
+  }
+}
+@media (min-width: 1024px) {
+  .editor-main {
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: start;
+  }
+  .section-tabs {
+    @apply sticky top-24 flex-col border-0 pr-2;
+  }
+  .section-tab {
+    @apply w-full min-w-0;
+  }
+  .tab-indicator {
+    @apply bottom-1 left-0 right-auto top-1 h-auto w-0.5;
+    background-image: linear-gradient(
+      to bottom,
+      var(--color-teal-700) var(--section-progress),
+      var(--color-slate-200) 0
+    );
+  }
+}
+@media (min-width: 1280px) {
+  .editor-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 1.5rem;
+  }
+  .preview-pane {
+    @apply sticky top-24 block;
+  }
+}
+@media (max-width: 639px) {
+  .entry-table {
+    @apply min-w-0;
+  }
+  .entry-table thead {
+    @apply sr-only;
+  }
+  .entry-table tbody,
+  .entry-table tr,
+  .entry-table th,
+  .entry-table td {
+    @apply block w-full;
+  }
+  .entry-table tbody tr {
+    @apply border-b border-slate-200 px-2 py-3;
+  }
+  .entry-table th,
+  .entry-table td {
+    @apply px-1 py-2;
+  }
+  .row-actions {
+    @apply flex gap-2;
+  }
+  .row-actions .btn + .btn {
+    @apply mt-0;
+  }
+  .entry-details {
+    @apply grid-cols-[6.5rem_minmax(0,1fr)];
+  }
+  .cv-modal-form {
+    @apply grid-cols-1;
+  }
+  .modal-field:has(textarea),
+  .modal-field:has([data-field="Achievements"]),
+  .modal-checkbox {
+    @apply col-span-1;
   }
 }
 @page {
   size: A4;
   margin: 15mm;
 }
-@media (max-width: 1023px) {
-  .section-tabs {
-    scroll-snap-type: x mandatory;
-  }
-  .section-tab {
-    scroll-snap-align: start;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 @media print {
   body {
     background: white;
     color: black;
-    background-image: none;
   }
 }

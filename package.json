@@ -1,12 +1,13 @@
 {
   "private": true,
   "scripts": {
-    "postinstall": "cp node_modules/jquery/dist/jquery.min.js public/assets/",
+    "postinstall": "cp node_modules/jquery/dist/jquery.min.js public/assets/ && cp node_modules/sweetalert2/dist/sweetalert2.all.min.js public/assets/ && cp node_modules/sweetalert2/dist/sweetalert2.min.css public/assets/",
     "dev": "tailwindcss -i src/app.css -o public/assets/app.css --watch",
     "build": "tailwindcss -i src/app.css -o public/assets/app.css --minify"
   },
   "dependencies": {
-    "jquery": "^3.7.1"
+    "jquery": "^3.7.1",
+    "sweetalert2": "^11.26.39"
   },
   "devDependencies": {
     "tailwindcss": "^4",

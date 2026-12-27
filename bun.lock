@@ -5,6 +5,7 @@
     "": {
       "dependencies": {
         "jquery": "^3.7.1",
+        "sweetalert2": "^11.26.39",
       },
       "devDependencies": {
         "@tailwindcss/cli": "^4",
@@ -128,6 +129,8 @@
     "picomatch": ["picomatch@4.0.7", "", {}, "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA=="],
 
     "source-map-js": ["source-map-js@1.3.0", "", {}, "sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q=="],
+
+    "sweetalert2": ["sweetalert2@11.26.39", "", {}, "sha512-PL30w1rx72t5CR9uhZCxotJuroTGo/YWUpo2EN8SlebGozhASmm8NTfW7Qi0hyt7uRArV1rtAU2RnCzhBLeqrQ=="],
 
     "tailwindcss": ["tailwindcss@4.3.5", "", {}, "sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ=="],
 
