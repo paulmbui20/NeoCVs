@@ -30,32 +30,34 @@ uses port `3306`.
 
 ## Files to upload
 
-Build the files on your computer first:
+When you push a version tag such as `v1.0.0`, GitHub Actions builds the production
+CSS and creates a GitHub Release with `neocvs-v1.0.0.zip`. Download and extract
+that ZIP into the cPanel location described below. The archive keeps the required
+`.htaccess`, `app/` and `public/` directory layout.
 
-    bun install
-    bun run build
+The release archive contains only the files to deploy:
 
-`public/assets/` already contains jQuery and SweetAlert2. `bun install` copies them
-again if they are ever missing (`bun run postinstall` does only the copy step).
-Before you upload, check that `public/assets/` contains all of these files:
+- `.htaccess` (for Option A below)
+- `app/.htaccess`
+- `app/boot.php`
+- `public/index.php`
+- `public/assets/app.css` (built production CSS)
+- `public/assets/app.js`
+- `public/assets/jquery.min.js`
+- `public/assets/sweetalert2.min.js`
+- `public/assets/sweetalert2.min.css`
 
-- `app.css` (built by `bun run build`)
-- `app.js`
-- `jquery.min.js`
-- `sweetalert2.min.js`
-- `sweetalert2.min.css`
+The ZIP intentionally does not contain `app/config.php`: create it on the server
+as described in step 3. It also excludes `schema.sql`, which you import into the
+database in step 1, and development files such as `node_modules/`.
 
-Upload these files (a zip uploaded with File Manager and then extracted is easiest):
+To publish a release, push a semantic version tag:
 
-    .htaccess              (only for Option A below)
-    app/.htaccess          (already in the repo; blocks web access to app/)
-    app/boot.php
-    app/config.php         (you create this on the server, see step 3)
-    public/index.php
-    public/assets/...      (the five files listed above)
+    git tag v1.0.0
+    git push origin v1.0.0
 
-Do not upload `node_modules/`, `src/`, `.git/`, `package.json`, `bun.lock`,
-`schema.sql` or this README. The server does not need them.
+For a manual local build instead, run `bun install` and `bun run build`; upload the
+same files listed above. The server does not need Bun or Node.
 
 ## Deploy on cPanel
 

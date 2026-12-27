@@ -1,0 +1,50 @@
+name: Create cPanel release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Validate version tag
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Expected a version tag like v1.0.0; got $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+
+      - name: Build production assets
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+
+      - name: Package cPanel files
+        run: |
+          set -eu
+          package_dir="$RUNNER_TEMP/neocvs-release"
+          mkdir -p "$package_dir/app" "$package_dir/public"
+          cp .htaccess "$package_dir/.htaccess"
+          cp app/.htaccess app/boot.php "$package_dir/app/"
+          cp public/index.php "$package_dir/public/"
+          cp -R public/assets "$package_dir/public/assets"
+          (
+            cd "$package_dir"
+            zip -r "$GITHUB_WORKSPACE/neocvs-${GITHUB_REF_NAME}.zip" .
+          )
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "neocvs-${GITHUB_REF_NAME}.zip" --verify-tag --generate-notes
