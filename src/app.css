@@ -5,46 +5,111 @@
 :root {
   color-scheme: dark;
 }
-*,
-*::before,
-*::after {
-  border-radius: 0 !important;
-}
 @layer base {
   body {
-    @apply bg-zinc-950 text-zinc-100 min-h-screen;
+    @apply min-h-screen bg-zinc-950 text-zinc-100;
+    background-image: radial-gradient(
+      ellipse at 50% -20%,
+      #123234 0,
+      transparent 55%
+    );
     font-family:
       "Bahnschrift", "DIN Alternate", "Roboto Condensed", system-ui, sans-serif;
   }
   :focus-visible {
-    outline: 2px solid white;
+    outline: 2px solid #5eead4;
     outline-offset: 3px;
   }
 }
 @layer components {
   .bar {
-    @apply flex items-center justify-between border-b border-zinc-700 px-4 py-3 sm:px-8;
+    @apply sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-zinc-950/90 px-4 py-3 backdrop-blur sm:px-8;
   }
   .h1 {
     @apply mb-2 text-4xl font-bold tracking-tight;
   }
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center gap-2 border border-zinc-500 px-4 hover:bg-zinc-800;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 font-semibold transition hover:border-white/30 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-main {
-    @apply border-white bg-white text-black hover:bg-zinc-300;
+    @apply border-teal-200 bg-teal-200 text-zinc-950 hover:border-teal-100 hover:bg-teal-100;
   }
   .field {
-    @apply mt-1 block w-full border border-zinc-600 bg-zinc-900 p-3 focus:border-white;
+    @apply mt-2 block w-full rounded-xl border border-white/10 bg-zinc-950/70 px-3.5 py-3 text-zinc-100 placeholder:text-zinc-600 focus:border-teal-300 focus:outline-none;
   }
-  fieldset {
-    @apply mb-8 border-l-2 border-zinc-600 pl-4;
+  .wizard {
+    @apply grid items-start gap-5 lg:grid-cols-[250px_minmax(0,1fr)];
   }
-  legend {
-    @apply mb-3 text-xl font-bold;
+  .section-tabs {
+    @apply flex gap-2 overflow-x-auto rounded-2xl border border-white/10 bg-zinc-900/70 p-2 lg:sticky lg:top-24 lg:flex-col;
+    scrollbar-width: thin;
+  }
+  .section-tab {
+    @apply relative flex min-w-40 flex-1 items-center gap-3 overflow-hidden rounded-xl px-3 py-3 text-left text-sm text-zinc-400 transition hover:bg-white/5 hover:text-zinc-100 lg:min-w-0;
+  }
+  .section-tab.is-active {
+    @apply bg-white/10 text-white;
+  }
+  .section-tab.tab-complete .tab-percent {
+    @apply text-emerald-300;
+  }
+  .section-tab.tab-incomplete .tab-percent {
+    @apply text-teal-200;
+  }
+  .tab-indicator {
+    @apply absolute bottom-0 left-0 h-0.5 bg-teal-300 transition-all;
+    width: var(--section-progress);
+  }
+  .tab-copy {
+    @apply flex min-w-0 flex-1 flex-col gap-1;
+  }
+  .tab-copy strong {
+    @apply truncate font-semibold;
+  }
+  .tab-percent {
+    @apply text-xs text-zinc-500;
+  }
+  .tab-arrow {
+    @apply hidden text-lg text-zinc-500 lg:block;
+  }
+  .wizard-panel {
+    @apply min-w-0 rounded-2xl border border-white/10 bg-zinc-900/70 p-4 shadow-2xl shadow-black/20 sm:p-7;
+  }
+  .section-legend {
+    @apply mb-2 text-2xl font-bold tracking-tight;
+  }
+  .section-hint {
+    @apply mb-6 text-sm leading-6 text-zinc-400;
+  }
+  .entry-card {
+    @apply rounded-2xl border border-white/10 bg-black/15 p-4 sm:p-5;
+  }
+  .field-wrap label {
+    @apply block text-sm font-medium text-zinc-300;
+  }
+  .check-label {
+    @apply flex cursor-pointer items-center gap-3 text-sm font-medium text-zinc-200;
+  }
+  .check-field {
+    @apply size-5 cursor-pointer accent-teal-300;
+  }
+  .btn-remove {
+    @apply min-h-9 rounded-lg border-red-300/20 px-3 text-sm text-red-200 hover:border-red-300/40 hover:bg-red-400/10;
+  }
+  .btn-add {
+    @apply rounded-lg border-dashed border-white/20 text-zinc-300;
+  }
+  .completion-card {
+    @apply min-w-56 rounded-2xl border border-white/10 bg-zinc-900/70 p-4 text-sm shadow-lg shadow-black/10;
+  }
+  .completion-track {
+    @apply h-2 overflow-hidden rounded-full bg-white/10;
+  }
+  #completion-fill {
+    @apply block h-full rounded-full bg-gradient-to-r from-teal-400 to-emerald-300 transition-all duration-500;
   }
   .sheet {
-    @apply bg-white p-6 text-black sm:p-10 print:p-0;
+    @apply rounded-xl bg-white p-6 text-black sm:p-10 print:rounded-none print:p-0;
     font-family: Arial, sans-serif;
   }
 }
@@ -52,9 +117,18 @@
   size: A4;
   margin: 15mm;
 }
+@media (max-width: 1023px) {
+  .section-tabs {
+    scroll-snap-type: x mandatory;
+  }
+  .section-tab {
+    scroll-snap-align: start;
+  }
+}
 @media print {
   body {
     background: white;
     color: black;
+    background-image: none;
   }
 }

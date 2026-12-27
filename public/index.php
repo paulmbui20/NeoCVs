@@ -7,8 +7,19 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  if(!hash_equals($_SESSION['csrf'],in('csrf'))){http_response_code(403);exit('Session expired. Reload the page.');}
  if($p==='logout'){$_SESSION=[];session_destroy();go('login');}
  if($p==='save'&&$uid){
-  if(strlen(in('data'))>200000){http_response_code(413);exit;}
-  $json=json_encode(clean(json_decode(in('data'),true)),JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
+  header('Content-Type: application/json; charset=utf-8');
+  $payload=in('data');
+  if(strlen($payload)>200000){http_response_code(413);echo json_encode(['errors'=>['CV data is too large.']]);exit;}
+  try{
+   if(!str_starts_with(ltrim($payload),'{')) throw new InvalidArgumentException('CV data must be an object.');
+   $submitted=json_decode($payload,true,32,JSON_THROW_ON_ERROR);
+   $cleanCv=clean($submitted);
+  }catch(JsonException|InvalidArgumentException $x){
+   http_response_code(422);echo json_encode(['errors'=>[$x->getMessage()]]);exit;
+  }
+  $errors=cvErrors($cleanCv);
+  if($errors){http_response_code(422);echo json_encode(['errors'=>$errors],JSON_UNESCAPED_UNICODE);exit;}
+  $json=json_encode($cleanCv,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
   q('INSERT INTO cvs(user_id,data) VALUES(?,?) ON DUPLICATE KEY UPDATE data=?',[$uid,$json,$json]);
   http_response_code(204);exit;
  }
@@ -37,7 +48,8 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 }
 if(!$uid&&!$guest) go('login');
 if($uid&&$p!=='print'&&$p!=='app') go('app');
-$cv=$uid?json_decode(q('SELECT data FROM cvs WHERE user_id=?',[$uid])->fetch()['data']??'[]',true):[];
+$stored=$uid?json_decode(q('SELECT data FROM cvs WHERE user_id=?',[$uid])->fetch()['data']??'[]',true,32,JSON_THROW_ON_ERROR):[];
+$cv=$uid?clean($stored):[];
 $csrf=e($_SESSION['csrf']);
 ?><!doctype html>
 <html lang="en-KE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -49,7 +61,7 @@ $csrf=e($_SESSION['csrf']);
  <span class="flex items-center gap-2 text-xl font-bold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21V3l16 18V3"/></svg>Neocvs</span>
 <?php if($uid): ?><form method="post" action="?p=logout"><input type="hidden" name="csrf" value="<?= $csrf ?>"><button class="btn">Log out</button></form><?php endif ?>
 </header>
-<main id="main" class="mx-auto max-w-3xl p-4 sm:p-8 print:p-0">
+<main id="main" class="mx-auto max-w-4xl p-4 sm:p-8 print:p-0">
 <?php if($guest): $reg=$p==='register'; ?>
 <h1 class="h1"><?= $reg?'Create your account':'Log in' ?></h1>
 <p class="mb-6 text-zinc-400">Build a CV for your next job application in Kenya.</p>
@@ -74,10 +86,21 @@ $csrf=e($_SESSION['csrf']);
  </div><?php endforeach; endforeach ?>
 </article>
 <?php else: ?>
-<h1 class="h1">Your CV</h1>
-<p id="status" role="status" class="mb-4 min-h-6"></p>
-<form id="cv" data-csrf="<?= $csrf ?>" data-spec="<?= e(json_encode(SPEC)) ?>" data-cv="<?= e(json_encode($cv)) ?>"></form>
-<div class="mt-6 flex gap-3"><button id="save" class="btn">Save</button><a id="preview" class="btn btn-main" href="?p=print">Preview and download</a></div>
+<div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+ <div><p class="mb-2 text-sm font-semibold uppercase tracking-[.18em] text-teal-300">CV builder</p><h1 class="h1">Create your CV</h1><p class="text-zinc-400">Complete each section. Your changes save automatically.</p></div>
+ <div class="completion-card" aria-live="polite"><div class="mb-2 flex justify-between gap-6"><span class="font-semibold">CV completion</span><strong id="completion-label">0%</strong></div><div id="completion-track" class="completion-track" role="progressbar" aria-label="CV completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="completion-fill"></span></div></div>
+</div>
+<p id="status" role="status" class="mb-3 min-h-6 text-sm"></p>
+<div class="wizard">
+ <nav id="section-tabs" class="section-tabs" role="tablist" aria-label="CV sections"></nav>
+ <section class="wizard-panel">
+  <form id="cv" data-csrf="<?= $csrf ?>" data-spec="<?= e(json_encode(SPEC)) ?>" data-cv="<?= e(json_encode($cv)) ?>"></form>
+  <div class="mt-8 flex flex-wrap justify-between gap-3">
+   <button id="previous" class="btn" type="button">Previous section</button>
+   <div class="flex flex-wrap gap-3"><button id="save" class="btn" type="button">Save</button><button id="next" class="btn btn-main" type="button">Next section</button><a id="preview" class="btn btn-main hidden" href="?p=print">Preview and download</a></div>
+  </div>
+ </section>
+</div>
 <noscript><p role="alert">Turn on JavaScript to edit your CV.</p></noscript>
 <?php endif ?>
 </main></body></html>
