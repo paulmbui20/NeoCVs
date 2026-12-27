@@ -744,7 +744,7 @@ $(function () {
           Swal.showValidationMessage("Check the highlighted fields.");
           return false;
         }
-        if (!oneEntrySections.has(section) && !hasValues(values)) {
+        if (!editing && !hasValues(values)) {
           Swal.showValidationMessage("Enter at least one value or cancel.");
           return false;
         }

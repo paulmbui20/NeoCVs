@@ -104,7 +104,7 @@ $csrf = e($_SESSION['csrf']);
     <link rel="stylesheet" href="assets/sweetalert2.min.css">
     <link rel="stylesheet" href="assets/app.css">
     <script src="assets/jquery.min.js" defer></script>
-    <script src="assets/sweetalert2.all.min.js" defer></script>
+    <script src="assets/sweetalert2.min.js" defer></script>
     <script src="assets/app.js" defer></script>
 </head>
 

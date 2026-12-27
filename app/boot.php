@@ -3,7 +3,7 @@
 declare(strict_types=1);
 ini_set('display_errors', '0');
 $https = ! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
-header("Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
 header('Cache-Control: no-store');

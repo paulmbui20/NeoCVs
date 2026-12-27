@@ -42,7 +42,7 @@ Before you upload, check that `public/assets/` contains all of these files:
 - `app.css` (built by `bun run build`)
 - `app.js`
 - `jquery.min.js`
-- `sweetalert2.all.min.js`
+- `sweetalert2.min.js`
 - `sweetalert2.min.css`
 
 Upload these files (a zip uploaded with File Manager and then extracted is easiest):
@@ -131,7 +131,7 @@ Upload the files directly into `public_html/`, so you get this layout:
           app.css
           app.js
           jquery.min.js
-          sweetalert2.all.min.js
+          sweetalert2.min.js
           sweetalert2.min.css
 
 Turn on **Settings → Show Hidden Files (dotfiles)** in File Manager so you can see
@@ -245,3 +245,7 @@ navigation, visible focus, and reduced-motion styling. Review the finished inter
 with keyboard-only navigation and assistive technology before deployment; WCAG
 conformance depends on the deployed theme, content, and browser/assistive-technology
 combinations.
+
+The content security policy keeps scripts self-hosted and blocks inline scripts.
+It permits inline styles for SweetAlert2's dialog positioning and the dynamic
+completion indicators; do not add inline JavaScript or third-party script hosts.
