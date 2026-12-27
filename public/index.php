@@ -193,7 +193,7 @@ $csrf = e($_SESSION['csrf']);
                             <h2 id="preview-title">Your CV</h2>
                         </div><span id="preview-state" class="preview-state">Saved</span>
                     </div>
-                    <div id="live-preview" class="live-preview" aria-live="polite"></div>
+                    <div id="live-preview" class="live-preview"></div>
                     <a class="preview-download" href="?p=print">Open print-ready preview <span
                             aria-hidden="true">→</span></a>
                 </aside>

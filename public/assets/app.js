@@ -281,6 +281,12 @@ $(function () {
 
     const tableWrap = document.createElement("div");
     tableWrap.className = "table-wrap";
+    tableWrap.setAttribute("role", "region");
+    tableWrap.setAttribute(
+      "aria-label",
+      `${section} entries. Scroll horizontally to see all columns on small screens.`,
+    );
+    tableWrap.tabIndex = 0;
     const table = document.createElement("table");
     table.className = "entry-table";
     const caption = document.createElement("caption");
@@ -815,6 +821,7 @@ $(function () {
     const $panel = $panels.find(`#section-${index}`);
     const $tbody = $panel.find("tbody");
     const table = $tbody.closest("table")[0];
+    const tableWrap = $tbody.closest(".table-wrap")[0];
     const empty = $panel.find(".empty-state")[0];
     const add = $panel.find(".section-action")[0];
 
@@ -823,6 +830,7 @@ $(function () {
       $tbody.append(renderEntryRow(section, row, rowIndex, many)),
     );
     table.hidden = rows.length === 0;
+    tableWrap.hidden = rows.length === 0;
     empty.hidden = rows.length > 0;
     if (singleton) {
       add.dataset.action = rows.length ? "edit" : "add";
