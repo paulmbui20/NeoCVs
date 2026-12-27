@@ -1,0 +1,60 @@
+@import "tailwindcss" source(none);
+@source "../public/index.php";
+@source "../public/assets/app.js";
+
+:root {
+  color-scheme: dark;
+}
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+@layer base {
+  body {
+    @apply bg-zinc-950 text-zinc-100 min-h-screen;
+    font-family:
+      "Bahnschrift", "DIN Alternate", "Roboto Condensed", system-ui, sans-serif;
+  }
+  :focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+  }
+}
+@layer components {
+  .bar {
+    @apply flex items-center justify-between border-b border-zinc-700 px-4 py-3 sm:px-8;
+  }
+  .h1 {
+    @apply mb-2 text-4xl font-bold tracking-tight;
+  }
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center gap-2 border border-zinc-500 px-4 hover:bg-zinc-800;
+  }
+  .btn-main {
+    @apply border-white bg-white text-black hover:bg-zinc-300;
+  }
+  .field {
+    @apply mt-1 block w-full border border-zinc-600 bg-zinc-900 p-3 focus:border-white;
+  }
+  fieldset {
+    @apply mb-8 border-l-2 border-zinc-600 pl-4;
+  }
+  legend {
+    @apply mb-3 text-xl font-bold;
+  }
+  .sheet {
+    @apply bg-white p-6 text-black sm:p-10 print:p-0;
+    font-family: Arial, sans-serif;
+  }
+}
+@page {
+  size: A4;
+  margin: 15mm;
+}
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+}

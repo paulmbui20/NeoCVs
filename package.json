@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "scripts": {
+    "postinstall": "cp node_modules/jquery/dist/jquery.min.js public/assets/",
+    "dev": "tailwindcss -i src/app.css -o public/assets/app.css --watch",
+    "build": "tailwindcss -i src/app.css -o public/assets/app.css --minify"
+  },
+  "dependencies": {
+    "jquery": "^3.7.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4",
+    "@tailwindcss/cli": "^4"
+  }
+}
