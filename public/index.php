@@ -91,7 +91,7 @@ if (! $uid && ! $guest) {
 if ($uid && $p !== 'print' && $p !== 'app') {
     go('app');
 }
-$stored = $uid ? json_decode(q('SELECT data FROM cvs WHERE user_id=?', [$uid])->fetch()['data'] ?? '[]', true, 32, JSON_THROW_ON_ERROR) : [];
+$stored = $uid ? json_decode(q('SELECT data FROM cvs WHERE user_id=?', [$uid])->fetch()['data'] ?? '{}', true, 32, JSON_THROW_ON_ERROR) : [];
 $cv = $uid ? clean($stored) : [];
 $csrf = e($_SESSION['csrf']);
 ?><!doctype html>
