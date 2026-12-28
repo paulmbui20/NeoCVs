@@ -128,19 +128,19 @@ $csrf = e($_SESSION['csrf']);
                 <p role="alert" class="mb-4 border border-red-300 bg-red-50 p-3 text-red-800"><?= e($err) ?></p><?php } ?>
             <form method="post" class="max-w-sm space-y-4">
                 <input type="hidden" name="csrf" value="<?= $csrf ?>">
-                <label class="block text-sm font-semibold text-slate-800">Email<input class="field" type="email" name="email" autocomplete="email"
-                        required></label>
-                <label class="block text-sm font-semibold text-slate-800">Password (10 characters or more)<input class="field" type="password" name="password"
-                        minlength="10" maxlength="72" autocomplete="<?= $reg ? 'new' : 'current' ?>-password"
-                        required></label>
+                <label class="block text-sm font-semibold text-slate-800">Email<input class="field" type="email"
+                        name="email" autocomplete="email" required></label>
+                <label class="block text-sm font-semibold text-slate-800">Password (10 characters or more)<input
+                        class="field" type="password" name="password" minlength="10" maxlength="72"
+                        autocomplete="<?= $reg ? 'new' : 'current' ?>-password" required></label>
                 <button class="btn btn-primary w-full"><?= $reg ? 'Create account' : 'Log in' ?></button>
             </form>
             <p class="mt-6"><a class="underline"
                     href="?p=<?= $reg ? 'login' : 'register' ?>"><?= $reg ? 'I already have an account' : 'Create an account' ?></a>
             </p>
         <?php } elseif ($p === 'print') { ?>
-            <nav class="mb-6 flex flex-wrap gap-3 print:hidden"><a class="btn" href="?p=app">Back to editor</a><button id="print"
-                    class="btn btn-primary">Save as PDF</button></nav>
+            <nav class="mb-6 flex flex-wrap gap-3 print:hidden"><a class="btn" href="?p=app">Back to editor</a><button
+                    id="print" class="btn btn-primary">Save as PDF</button></nav>
             <article class="sheet">
                 <?php $me = $cv['Personal details'][0] ?? []; ?>
                 <h1 class="text-3xl font-bold"><?= e($me['Full name'] ?? '') ?></h1>
@@ -199,7 +199,7 @@ $csrf = e($_SESSION['csrf']);
                 </aside>
             </div>
             <div id="cv-data" data-csrf="<?= $csrf ?>" data-spec="<?= e(json_encode(SPEC)) ?>"
-                data-cv="<?= e(json_encode($cv)) ?>" hidden></div>
+                data-cv="<?= e(json_encode($cv ?: (object) [])) ?>" hidden></div>
             <noscript>
                 <p role="alert">Turn on JavaScript to edit your CV.</p>
             </noscript>
