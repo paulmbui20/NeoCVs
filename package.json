@@ -6,7 +6,7 @@
     "build": "tailwindcss -i src/app.css -o public/assets/app.css --minify"
   },
   "dependencies": {
-    "jquery": "^3.7.1",
+    "jquery": "^4.1.0",
     "sweetalert2": "^11.26.39"
   },
   "devDependencies": {
